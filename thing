@@ -1,0 +1,43 @@
+#pragma once
+
+#include <ArduinoIoTCloud.h>
+#include <Arduino_ConnectionHandler.h>
+#include <WiFiS3.h>
+
+// WiFi
+const char SSID[] = "Sebastian_iPhone";
+const char PASS[] = "ilovemygf";
+
+// Arduino IoT Cloud device info
+const char DEVICE_LOGIN_NAME[] = "f0bdd654-08d5-40c4-be5f-b8e333f98b5b";
+const char DEVICE_KEY[] = "YOUR_DEVICE_KEY";
+
+// API settings
+const char serverAddress[] = "YOUR_API_DOMAIN.com";
+const int port = 80;
+const char apiPath[] = "/api/sensors";
+
+// Cloud variables
+bool led;
+int a0Value;
+int a1Value;
+int a3Value;
+int a5Value;
+
+// Function prototype
+void onLedChange();
+
+// WiFi connection handler
+WiFiConnectionHandler ArduinoIoTPreferredConnection(SSID, PASS);
+
+// Initialize cloud properties
+void initProperties() {
+  ArduinoCloud.setBoardId(DEVICE_LOGIN_NAME);
+  ArduinoCloud.setSecretDeviceKey(DEVICE_KEY);
+
+  ArduinoCloud.addProperty(led, READWRITE, ON_CHANGE, onLedChange);
+  ArduinoCloud.addProperty(a0Value, READ, 1 * SECONDS, NULL);
+  ArduinoCloud.addProperty(a1Value, READ, 1 * SECONDS, NULL);
+  ArduinoCloud.addProperty(a3Value, READ, 1 * SECONDS, NULL);
+  ArduinoCloud.addProperty(a5Value, READ, 1 * SECONDS, NULL);
+}
